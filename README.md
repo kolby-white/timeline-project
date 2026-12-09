@@ -31,6 +31,13 @@ An interactive [TimelineJS](https://timeline.knightlab.com/) timeline. It asks h
 - **Images:** all images are shown in black and white with a CSS filter. The original files are unchanged.
 - **Chapter dividers:** TimelineJS normally shows the four era rows only as bands on the time bar. `scripts/build.ps1` also turns each era row into a chapter-divider slide at the start of its period, using the same title, dates, and description. Each era row's `Background` column in the CSV sets its divider's color.
 
+## Entry summaries and "Read more"
+
+The nine longer timeline entries open with a one- or two-sentence summary. A "Read more" button reveals the entry's full original text, and "Show less" hides it again. The image, caption, date, headline, era label, and source citation are always visible. The four single-paragraph entries are shown in full.
+
+- Summaries: `data/entry-summaries.json`, keyed by slide id. They restate points already in each entry and add no new facts. Delete a summary to show that entry in full again.
+- Code: `components/entry-readmore.js` and `components/entry-readmore.css`. They work on the slides TimelineJS has already built, from the existing `decorate()` pass in `index.html`. TimelineJS and `data/timeline.json` are unchanged. If the summaries fail to load, every entry shows its full text.
+
 ## Era comparison ("Fashion Through Changing Times")
 
 A section below the timeline lets visitors pick two of the four eras and compare their fashion trends, women's social roles, and how fashion reflected those roles.

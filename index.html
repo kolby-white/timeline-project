@@ -6,6 +6,7 @@
   <title>American Women's Fashion (1938–1975)</title>
   <link rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">
   <link rel="stylesheet" href="components/era-compare.css">
+  <link rel="stylesheet" href="components/entry-readmore.css">
   <style>
     /*
       Palette: army green -> parchment white -> oxblood red -> navy blue, following the
@@ -364,6 +365,7 @@
     </div>
   </section>
   <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
+  <script src="components/entry-readmore.js"></script>
   <script>
     // Relative luminance (WCAG) of a #RRGGBB color, used to pick light or dark text.
     function luminance(hex) {
@@ -387,9 +389,15 @@
       return null;
     }
 
-    fetch('data/timeline.json')
+    // Entry summaries are optional: if they fail to load, every entry shows its full text.
+    var summariesLoaded = fetch('data/entry-summaries.json')
       .then(function (r) { return r.json(); })
-      .then(function (data) {
+      .then(function (s) { return s.summaries || {}; })
+      .catch(function () { return {}; });
+
+    Promise.all([fetch('data/timeline.json').then(function (r) { return r.json(); }), summariesLoaded])
+      .then(function (loaded) {
+        var data = loaded[0], summaries = loaded[1];
         var slides = [data.title].concat(data.events);
         // Work these out before TimelineJS converts the date fields into its own objects.
         var tones = {}, eraNames = {}, chapters = {};
@@ -445,6 +453,10 @@
               label.className = 'tl-era-label';
               label.textContent = era;
               container.insertBefore(label, container.firstChild);
+            }
+            // Longer entries: summary first, full text behind "Read more" (source stays visible).
+            if (summaries[s.unique_id] && window.EntryReadMore) {
+              EntryReadMore.apply(el, summaries[s.unique_id]);
             }
             if (s.unique_id in chapters && container && !el.classList.contains('tl-chapter')) {
               decorateChapter(el, container, chapters[s.unique_id]);
