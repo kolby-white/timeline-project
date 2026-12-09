@@ -229,3 +229,11 @@
   .ec-thumb img { transition: none; }
   .ec-thumb:hover img { transform: none; }
 }
+
+/* Quick fade when a comparison or the enlarged view appears, so the change is noticed.
+   No movement, and none at all if reduced motion is requested. */
+@media (prefers-reduced-motion: no-preference) {
+  .ec-compare, .ec-empty { animation: ec-fade 0.2s ease-out; }
+  .ec-lightbox[open], .ec-lightbox[open]::backdrop { animation: ec-fade 0.15s ease-out; }
+}
+@keyframes ec-fade { from { opacity: 0; } to { opacity: 1; } }

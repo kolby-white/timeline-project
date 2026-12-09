@@ -29,6 +29,8 @@
       --nav-text-soft: #5E584F;
     }
     html, body { margin: 0; height: 100%; background: #F4EFE4; }
+    /* In-page links (e.g. "Compare the eras") scroll smoothly, unless reduced motion is requested */
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
     /* Fill the browser window (the original embed was a fixed 650px), with a floor for short windows.
        72px is left so the top of the era comparison section below peeks into view, and the
        exhibit bar's height (--xbar-h, components/exhibit-nav.css) is taken off the top. */
@@ -270,6 +272,28 @@
       font-style: italic;
       color: #D9D2C3 !important;
     }
+    /* Short "what's here and how to explore it" line between the question and the era photos */
+    #timeline-embed .tl-slide-titleslide .tl-text-content p.title-question { margin-bottom: 12px; }
+    #timeline-embed .tl-slide-titleslide .tl-text-content p.title-about {
+      max-width: 760px;
+      margin: 0 0 20px;
+      font-size: 15px !important;
+      line-height: 1.5;
+    }
+    /* Short windows: slightly smaller title, shorter era photos, and tighter spacing so the
+       whole title slide fits without scrolling (same layout and content). */
+    @media (max-height: 820px) {
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .title-eras img { height: 88px; }
+    }
+    @media (max-height: 800px) {
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .tl-slide-titleslide .tl-text h2.tl-headline-title {
+        font-size: 46px !important; margin-bottom: 10px !important;
+      }
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .tl-slide-titleslide .tl-text-content p.title-subtitle { margin-bottom: 10px; padding-top: 9px; }
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .tl-slide-titleslide .tl-text-content p.title-question { margin-bottom: 8px; }
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .tl-slide-titleslide .tl-text-content p.title-about { margin-bottom: 14px; }
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .title-eras img { height: 76px; }
+    }
 
     .title-eras {
       display: grid;
@@ -385,6 +409,8 @@
     #timeline-embed.tl-layout-portrait .tl-slide-titleslide .tl-text h2.tl-headline-title { font-size: 34px !important; }
     #timeline-embed.tl-skinny .tl-slide-titleslide .tl-text-content p.title-question,
     #timeline-embed.tl-layout-portrait .tl-slide-titleslide .tl-text-content p.title-question { font-size: 15px !important; }
+    #timeline-embed.tl-skinny .tl-slide-titleslide .tl-text-content p.title-about,
+    #timeline-embed.tl-layout-portrait .tl-slide-titleslide .tl-text-content p.title-about { font-size: 14px !important; margin-bottom: 14px; }
     #timeline-embed.tl-skinny .title-eras, #timeline-embed.tl-layout-portrait .title-eras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     #timeline-embed.tl-skinny .title-eras img, #timeline-embed.tl-layout-portrait .title-eras img { height: 72px; }
     #timeline-embed.tl-skinny .tl-slide-titleslide .title-nowrap { white-space: normal; }
@@ -530,7 +556,10 @@
           timenav_mobile_height_percentage: 23,
           timenav_height_min: 167,
           marker_height_min: 30,
-          marker_padding: 3
+          marker_padding: 3,
+          // Visitors who ask their system for reduced motion get slide changes without the
+          // sliding animation (TimelineJS's default is a 1-second slide).
+          duration: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1000
         });
         window.timeline = timeline;
         var root = document.getElementById('timeline-embed');

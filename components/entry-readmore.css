@@ -32,3 +32,9 @@
   font-size: 0.75em !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
   opacity: 0.85;
 }
+
+/* Quick fade for the expanded text (none if reduced motion is requested) */
+@media (prefers-reduced-motion: no-preference) {
+  #timeline-embed .tl-slide .tl-more:not([hidden]) { animation: tl-more-fade 0.18s ease-out; }
+}
+@keyframes tl-more-fade { from { opacity: 0; } to { opacity: 1; } }

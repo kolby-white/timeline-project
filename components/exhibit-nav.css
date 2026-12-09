@@ -12,8 +12,9 @@
   padding: 0 12px;
   background: #172437; color: #F3EEE2;
   font-family: "PT Sans Narrow", "Arial Narrow", sans-serif;
-  border-bottom: 3px solid;
-  border-image: linear-gradient(to right, #4D5539 0 25%, #D8CFBA 25% 50%, #7F3535 50% 75%, #2E4A6E 75% 100%) 1;
+  /* Plain rule: the era track already shows the four eras, and the title slide and comparison
+     header carry the exhibit's striped band. */
+  border-bottom: 1px solid rgba(243, 238, 226, 0.25);
 }
 .exhibit-bar * { box-sizing: border-box; }
 .exhibit-bar button, .exhibit-bar a {
@@ -122,3 +123,9 @@
 @media (prefers-reduced-motion: reduce) {
   .xb-marker { transition: none; }
 }
+
+/* Quick fade for the "Show timeline" strip (none if reduced motion is requested) */
+@media (prefers-reduced-motion: no-preference) {
+  .timenav-strip:not([hidden]) { animation: ts-fade 0.15s ease-out; }
+}
+@keyframes ts-fade { from { opacity: 0; } to { opacity: 1; } }

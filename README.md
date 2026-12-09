@@ -29,6 +29,8 @@ An interactive [TimelineJS](https://timeline.knightlab.com/) timeline. It asks h
 - **Contrast:** every slide's text meets WCAG AA (4.5:1 or higher), and most meet AAA (7:1). Light backgrounds use dark ink text and dark backgrounds use cream text. The ratios are listed at the top of the `<style>` block in `index.html`.
 - **Not by color alone:** each slide shows a text label naming its era, such as "Part II: The Return to Femininity". The era bands on the time bar keep their text names.
 - **Images:** all images are shown in black and white with a CSS filter. The original files are unchanged.
+- **Introduction:** the title slide's short "what's here and how to explore it" paragraph is the `title-about` paragraph in the title row of `data/timeline.csv`. On windows 800px tall or shorter, the title slide uses a slightly smaller headline and shorter era photos so it fits without scrolling.
+- **Motion:** in-page links scroll smoothly. Comparison results, "Read more" text, the enlarged image view, and the "Show timeline" strip fade in over 0.15–0.2s, with opacity only and no movement. Visitors whose system asks for reduced motion get none of these, and TimelineJS changes slides without its sliding animation.
 - **Chapter dividers:** TimelineJS normally shows the four era rows only as bands on the time bar. `scripts/build.ps1` also turns each era row into a chapter-divider slide at the start of its period, using the same title, dates, and description. Each era row's `Background` column in the CSV sets its divider's color.
 
 ## Navigation
