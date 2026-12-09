@@ -102,13 +102,14 @@
 .ts-show:hover { background: #22385A; }
 .ts-show:focus-visible { outline: 3px solid #172437; outline-offset: 2px; }
 
-/* Medium screens: shorter labels */
-@media (max-width: 1000px) {
+/* Below 1200px: era numerals only, so the four era buttons keep enough width */
+@media (max-width: 1200px) {
   .xb-era-years { display: none; }
   .xb-where { min-width: 0; }
 }
-/* Phones: icon-only buttons with accessible names; keep the era track readable */
-@media (max-width: 640px) {
+/* Tablets and phones (below 1000px): icon buttons with accessible names and short words,
+   leaving the era track wide enough to read and tap */
+@media (max-width: 1000px) {
   :root { --xbar-h: 42px; }
   .exhibit-bar { gap: 5px; padding: 0 6px; }
   .exhibit-bar button, .exhibit-bar a { padding: 0 8px; font-size: 13px; }

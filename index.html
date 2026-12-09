@@ -391,6 +391,8 @@
     #timeline-embed.tl-skinny .tl-chapter .chapter-title { font-size: 34px; }
     #timeline-embed.tl-skinny .tl-slide.tl-chapter::after { display: none; }
     #timeline-embed.tl-skinny .tl-slide.tl-chapter::before { inset: 10px; }
+    /* Keep divider text inside the frame's inner line (17px in) on narrow screens */
+    #timeline-embed.tl-skinny .tl-chapter .tl-text { padding: 0 24px !important; box-sizing: border-box; }
 
     .title-era-years { white-space: nowrap; }
     /* Years take their tile's caption color (overrides the slide-wide cream text rule). */
