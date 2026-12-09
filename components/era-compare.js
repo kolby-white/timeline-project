@@ -104,6 +104,19 @@
         wrap.appendChild(head);
       });
 
+      // Clothing examples, one row per era, above the written topics.
+      if (pair.some(function (era) { return era.images && era.images.length; })) {
+        wrap.appendChild(el('h4', 'ec-topic', 'What women wore: examples from each era'));
+        pair.forEach(function (era) {
+          var cell = el('div', 'ec-cell ec-gallery-cell ec-era-' + era.index);
+          cell.appendChild(el('span', 'ec-celltag', 'Part ' + era.numeral + ' · ' + era.title));
+          var gallery = el('div', 'ec-gallery');
+          (era.images || []).forEach(function (img) { gallery.appendChild(figure(era, img)); });
+          cell.appendChild(gallery);
+          wrap.appendChild(cell);
+        });
+      }
+
       data.topics.forEach(function (topic) {
         wrap.appendChild(el('h4', 'ec-topic', topic.label));
         pair.forEach(function (era) {
@@ -134,6 +147,111 @@
         wrap.appendChild(box);
       });
       return wrap;
+    }
+
+    // One clothing example: a 3:4 thumbnail (cropped with object-fit, never stretched) that
+    // opens the whole image, plus the date, caption, credit, and source link.
+    function figure(era, img) {
+      var fig = el('figure', 'ec-fig');
+      var btn = el('button', 'ec-thumb');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Enlarge image: ' + img.caption + ' (' + img.date + ')');
+      var im = document.createElement('img');
+      im.src = img.src;
+      im.alt = img.alt;
+      im.loading = 'lazy';
+      im.decoding = 'async';
+      if (img.focus) im.style.objectPosition = img.focus;
+      im.addEventListener('error', function () {
+        btn.replaceWith(el('span', 'ec-thumb ec-thumb-missing', 'Image unavailable. Use the source link below.'));
+      });
+      btn.appendChild(im);
+      btn.appendChild(el('span', 'ec-thumb-date', img.date));
+      btn.addEventListener('click', function () { openLightbox(era, img, btn); });
+      fig.appendChild(btn);
+
+      var cap = el('figcaption');
+      cap.appendChild(el('span', 'ec-fig-text', img.caption));
+      var credit = el('span', 'ec-fig-credit', img.credit + '. ');
+      credit.appendChild(sourceLink(img));
+      cap.appendChild(credit);
+      fig.appendChild(cap);
+      return fig;
+    }
+
+    function sourceLink(img) {
+      var a = el('a', 'ec-source', 'Source');
+      a.href = img.source;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.setAttribute('aria-label', 'Source for “' + img.caption + '” (opens in a new tab)');
+      return a;
+    }
+
+    // Enlarged view: the full, uncropped image with everything known about it.
+    var box, lastTrigger;
+    function openLightbox(era, img, trigger) {
+      if (!box) box = buildLightbox();
+      lastTrigger = trigger;
+      box.className = 'ec-lightbox ec-era-' + era.index;
+      box.querySelector('.ec-lb-kicker').textContent = 'Part ' + era.numeral + ' · ' + era.years + ' · ' + img.date;
+      var full = box.querySelector('.ec-lb-img');
+      full.src = img.src;
+      full.alt = img.alt;
+      box.querySelector('.ec-lb-caption').textContent = img.caption;
+      var credit = box.querySelector('.ec-lb-credit');
+      credit.textContent = img.credit + '.';
+      if (img.license) {
+        credit.appendChild(document.createTextNode(' '));
+        var lic = el('a', null, img.license.label);
+        lic.href = img.license.url; lic.target = '_blank'; lic.rel = 'noopener';
+        credit.appendChild(lic);
+        credit.appendChild(document.createTextNode('.'));
+      }
+      var note = box.querySelector('.ec-lb-note');
+      note.textContent = img.note || '';
+      note.hidden = !img.note;
+      var links = box.querySelector('.ec-lb-links');
+      links.innerHTML = '';
+      var src = sourceLink(img);
+      src.textContent = 'View the source';
+      links.appendChild(src);
+      if (img.timeline) {
+        var go = el('button', 'ec-link', 'Also in the timeline: ' + (headlines[img.timeline] || img.timeline));
+        go.type = 'button';
+        go.addEventListener('click', function () { lastTrigger = null; box.close(); openSlide(img.timeline); });
+        links.appendChild(go);
+      }
+      box.showModal();
+      box.querySelector('.ec-lb-close').focus();
+    }
+
+    function buildLightbox() {
+      var d = el('dialog', 'ec-lightbox');
+      d.setAttribute('aria-labelledby', 'ec-lb-caption');
+      var close = el('button', 'ec-button ec-lb-close', 'Close');
+      close.type = 'button';
+      close.addEventListener('click', function () { d.close(); });
+      var imgWrap = el('div', 'ec-lb-media');
+      imgWrap.appendChild(el('img', 'ec-lb-img'));
+      var text = el('div', 'ec-lb-text');
+      text.appendChild(el('span', 'ec-lb-kicker'));
+      var cap = el('p', 'ec-lb-caption');
+      cap.id = 'ec-lb-caption';
+      text.appendChild(cap);
+      text.appendChild(el('p', 'ec-lb-credit'));
+      text.appendChild(el('p', 'ec-lb-note'));
+      text.appendChild(el('div', 'ec-lb-links'));
+      d.appendChild(close);
+      d.appendChild(imgWrap);
+      d.appendChild(text);
+      // Clicking the dimmed backdrop closes it; Escape is handled by <dialog>.
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+      d.addEventListener('close', function () {
+        if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+      });
+      root.appendChild(d);
+      return d;
     }
   }
 

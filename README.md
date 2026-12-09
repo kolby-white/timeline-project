@@ -37,3 +37,4 @@ A section below the timeline lets visitors pick two of the four eras and compare
 
 - Content: `data/era-comparison.json`. Each point paraphrases existing timeline entries, and each era lists the entries it draws on. These appear as links that open the slide in the timeline.
 - Code: `components/era-compare.js` and `components/era-compare.css`. No libraries; it does not change the timeline.
+- Images: each era shows three clothing examples (the `images` list for each era in `data/era-comparison.json`). Thumbnails share one 3:4 frame and are cropped, not stretched. Selecting one opens the whole image with its full credit, any caveats, and a source link. Six are reused from the timeline; new files are in `images/compare/`. Credits and licenses are listed in `SOURCES.md`.

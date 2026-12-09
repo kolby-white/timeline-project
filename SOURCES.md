@@ -49,3 +49,42 @@ If you have the original captions or source pages, I can add creator, title, and
 
 - **Rosie the Riveter:** cropped a thin white scan border off the right edge (and one pixel column on the left). The cropped copy is stored in the project as `images/rosie-the-riveter-welder.jpg`. Original: https://media.defense.gov/2019/Mar/04/2002104138/825/780/0/190304-F-F3336-1002.JPG (U.S. military photograph, public domain). Re-hosting it also fixes the image failing to load, because defense.gov blocks some outside requests.
 - **US Enters WWII:** the image link now requests Britannica's 1000px version of the same photo (`?w=1000`) instead of the 300px thumbnail.
+
+## Era comparison images
+
+Added December 8, 2026. Each era in the comparison section shows three clothing examples. Captions describe only what is visible or what the source states. Where a source leaves something unconfirmed, the enlarged view says so.
+
+### New images (stored in `images/compare/`)
+
+| Era | File | Date | Creator and holding institution | Rights | Source |
+|---|---|---|---|---|---|
+| I | `1942-douglas-aircraft-workers.jpg` | Oct. 1942 | Alfred T. Palmer. Library of Congress, FSA/OWI Collection, LC-DIG-fsac-1a35359 | No known restrictions on publication | https://www.loc.gov/item/2017878927/ |
+| II | `1949-frissell-evening-gown.jpg` | 1949 | Toni Frissell. Library of Congress, Toni Frissell Collection, LC-DIG-ppmsca-19689 | No known restrictions on publication | https://www.loc.gov/item/2009632340/ |
+| III | `1966-carnaby-street.jpg` | c. 1966 | The National Archives (UK), INF 14/147 | No restrictions (per Wikimedia Commons) | https://commons.wikimedia.org/wiki/File:Londons_Carnaby_Street,_1966.jpg |
+| III | `1966-eugene-oregon.jpg` | 1966 or 1967 | John Atherton | CC BY-SA 2.0 (attribution required) | https://www.flickr.com/photos/gbaku/1355306765/ |
+| IV | `1970-womens-liberation-march.jpg` | Aug. 26, 1970 | Warren K. Leffler, U.S. News & World Report. Library of Congress, LC-DIG-ppmsca-03425 | No known restrictions on publication | https://www.loc.gov/item/2003673992/ |
+| IV | `1971-vera-maxwell-pantsuit.jpg` | 1971 (garment) | RISD Museum, Gift of Vera Maxwell, 80.065.12; museum staff photograph | CC0 (per Wikimedia Commons; the RISD page itself states no license) | https://risdmuseum.org/art-design/collection/womans-pantsuit-8006512 |
+| IV | `1974-septa-commuters.jpg` | May 1974 | Jim Pickerell. U.S. National Archives, NAID 556764 | Public domain (U.S. government work) | https://catalog.archives.gov/id/556764 |
+
+The Library of Congress catalog titles the 1942 photo "Women at work on C-47 Douglas cargo transport." Wikimedia Commons identifies the aircraft as an A-20, so the caption doesn't name the aircraft.
+
+### Reused timeline images
+
+| Era | Image | Timeline entry | What the source confirms |
+|---|---|---|---|
+| I | 1938 catalog day dresses (Vintage Dancer) | Prewar American Femininity | The host captions it "1938 day dresses." The catalog isn't named. |
+| I | Woman welding (`images/rosie-the-riveter-welder.jpg`) | Rosie the Riveter | U.S. military photograph. The source gives no photographer, place, or date. |
+| II | Dior New Look suit (Vogue) | Dior's New Look | The source gives no photographer or photo date. |
+| II | Kitchen advertisement (Click Americana) | Postwar Domestic Ideal | The host's file name dates it February 1950. The advertiser isn't named. |
+| III | Carnaby Street (now the UK National Archives copy above) | Youth Culture and Changing Fashion | Same photograph as the timeline's Dust Factory Vintage image. |
+| III | Miniskirt protest (Yesterday Today) | Women's Liberation and Fashion | The host places it in London, 1966, outside Christian Dior's premises. The photographer isn't named. |
+
+### Flags: decisions needed from you
+
+**E. Two Part IV timeline images fall outside 1970–1975, so the comparison doesn't use them.**
+- *Pantsuits and Workplace Fashion:* the Click Americana page that hosts the plaid blazer, vest and pants catalog page labels that outfit 1979 ("Womenwear blazer + vest + pants + long skirt (1979)").
+- *Feminist Fashion and Changing Social Expectations:* the Diane von Fürstenberg *Vogue Patterns* cover is printed "September/October 1976."
+
+You may want to replace these images or note their dates on the timeline slides. The timeline itself was not changed.
+
+**F. Better credit for the Youth Culture slide.** The timeline credits this photo "Image via Dust Factory Vintage." The same photograph is held by The National Archives (UK), INF 14/147. You may want to update the timeline credit to match.
