@@ -31,6 +31,14 @@ An interactive [TimelineJS](https://timeline.knightlab.com/) timeline. It asks h
 - **Images:** all images are shown in black and white with a CSS filter. The original files are unchanged.
 - **Chapter dividers:** TimelineJS normally shows the four era rows only as bands on the time bar. `scripts/build.ps1` also turns each era row into a chapter-divider slide at the start of its period, using the same title, dates, and description. Each era row's `Background` column in the CSV sets its divider's color.
 
+## Navigation
+
+- **Exhibit bar** (top of the window, always visible): **Start** returns to the title slide. **Previous / Next** step through every slide in order, across all four eras, and show where you are ("Entry 7 of 13"). The four eras form one continuous track: the current era is underlined and checked, a small pointer shows how far through the exhibit you are, and each era button opens that era's divider. **Compare eras** jumps to the comparison section; once you're there it becomes **Timeline** and takes you back. Using the bar from the comparison section scrolls back up to the timeline.
+- **Hide / Show timeline** collapses the timeline's navigation bar (the year axis and markers) and puts a slim "Show timeline" strip in its place, naming the entry being viewed. Only the navigation bar is hidden: the slides keep their full size and content. While it's hidden it can't be reached by keyboard. The choice is remembered for the browser session.
+- **End of the timeline:** the last entry says so and links back to the start and to the comparison.
+- **Slimmer navigation bar:** set with TimelineJS options in `index.html` (about 19% of the timeline's height, 23% on touch screens, at least 167px), with text-only two-line marker labels and a reserved strip for era names, so markers never cover them. Phones start one zoom step closer so markers need three rows, not five. Full marker names show on hover.
+- Code: `components/exhibit-nav.js` and `components/exhibit-nav.css`. It uses only TimelineJS's public `goToId()` and its `change` event. The timeline sits in `#timeline-shell`, and collapsing cuts that shell off below the slides, so TimelineJS's own layout never changes.
+
 ## Entry summaries and "Read more"
 
 The nine longer timeline entries open with a one- or two-sentence summary. A "Read more" button reveals the entry's full original text, and "Show less" hides it again. The image, caption, date, headline, era label, and source citation are always visible. The four single-paragraph entries are shown in full.
