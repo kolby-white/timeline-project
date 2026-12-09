@@ -6,6 +6,7 @@ An interactive [TimelineJS](https://timeline.knightlab.com/) timeline. It asks h
 
 - [Original Google Sheets embed](https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vSZwW_uMHT_H850iKbjTQ_zjHXvvk5Aqi0NZTcZTq3gUGGXa-OK5RBlXaGWwtiSNj4h_Zqt1vIGgT_n&font=Default&lang=en&initial_zoom=2&width=100%25&height=650)
 - Source and citation review: [SOURCES.md](SOURCES.md)
+- AI use log: [AI-USE-LOG.md](AI-USE-LOG.md)
 
 ## Project structure
 
