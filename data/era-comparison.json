@@ -1,5 +1,6 @@
 {
   "_note": "Every point paraphrases text already in the timeline (data/timeline.csv). 'sources' lists the timeline slides each era's summary draws on; they become links that open that slide.",
+  "_imagesNote": "'images' are the clothing examples shown for each era. Captions describe only what is visible or what the source states. 'credit' names the creator and holding institution where the source gives them; where it does not, the credit names the website the image comes from, as the timeline does. 'note' records anything the source leaves unconfirmed. 'timeline' marks images that also appear on that timeline slide. 'focus' is the CSS object-position used when the image is cropped to the 3:4 thumbnail frame; the enlarged view always shows the whole image. Image files in images/compare/ are public domain, CC0, or CC BY-SA 2.0 (see SOURCES.md).",
   "topics": [
     { "key": "trends", "label": "Major fashion trends and clothing styles" },
     { "key": "roles", "label": "Women's social roles and expectations" },
@@ -30,6 +31,40 @@
         "slide-us-enters-wwii",
         "slide-regulation-l-85",
         "slide-rosie-the-riveter"
+      ],
+      "images": [
+        {
+          "src": "https://vintagedancer.com/wp-content/uploads/1938-Mongomery-day-dress.jpg",
+          "alt": "Catalog illustration of five women in knee-to-calf-length day dresses with fitted, belted waists and puffed sleeves, most in floral or dotted prints.",
+          "date": "1938",
+          "caption": "Catalog day dresses: fitted, belted waists, puffed sleeves, and skirts below the knee.",
+          "credit": "Image via Vintage Dancer",
+          "note": "The year comes from the host site, which captions the page “1938 day dresses.” The catalog is not named there.",
+          "source": "https://vintagedancer.com/1930s/1938-fashion/",
+          "timeline": "slide-prewar-american-femininity",
+          "focus": "50% 30%"
+        },
+        {
+          "src": "images/compare/1942-douglas-aircraft-workers.jpg",
+          "alt": "Three women working on a large aircraft engine and propeller. The woman in front wears a short-sleeved blouse and wide-legged dark slacks.",
+          "date": "October 1942",
+          "caption": "Women at work on an aircraft engine at Douglas Aircraft Company, Long Beach, California, in slacks and short-sleeved blouses.",
+          "credit": "Alfred T. Palmer. Library of Congress, FSA/OWI Collection, LC-DIG-fsac-1a35359",
+          "license": { "label": "No known restrictions on publication", "url": "https://www.loc.gov/item/2017878927/" },
+          "source": "https://www.loc.gov/item/2017878927/",
+          "focus": "30% 60%"
+        },
+        {
+          "src": "images/rosie-the-riveter-welder.jpg",
+          "alt": "A woman welding at a workbench, wearing a patterned headscarf, goggles pushed up on her forehead, gloves, and a work apron over a puff-sleeved blouse.",
+          "date": "World War II",
+          "caption": "A war worker welding in a headscarf, goggles, gloves, and a work apron over a puff-sleeved blouse.",
+          "credit": "U.S. Department of War photograph, via media.defense.gov",
+          "note": "The source does not give the photographer, place, or exact date.",
+          "source": "https://media.defense.gov/2019/Mar/04/2002104138/825/780/0/190304-F-F3336-1002.JPG",
+          "timeline": "slide-rosie-the-riveter",
+          "focus": "45% 40%"
+        }
       ]
     },
     {
@@ -53,6 +88,40 @@
       "sources": [
         "slide-dior-s-new-look",
         "slide-postwar-domestic-ideal"
+      ],
+      "images": [
+        {
+          "src": "https://assets.vogue.com/photos/65fa1c3dae3f106cc13717a5/master/w_960,c_limit/0407-VO-FB27.02.jpg",
+          "alt": "Black-and-white photograph of a model on a staircase in a pale jacket fitted tightly at the waist and flaring over the hips, a long, full, dark pleated skirt, gloves, and a wide-brimmed hat.",
+          "date": "New Look, 1947",
+          "caption": "A Christian Dior New Look suit: a jacket nipped in at the waist and padded at the hips over a long, full, pleated skirt.",
+          "credit": "Image via Vogue",
+          "note": "The source does not give the photographer or the date of the photograph. The New Look was introduced in 1947.",
+          "source": "https://assets.vogue.com/photos/65fa1c3dae3f106cc13717a5/master/w_960,c_limit/0407-VO-FB27.02.jpg",
+          "timeline": "slide-dior-s-new-look",
+          "focus": "50% 45%"
+        },
+        {
+          "src": "images/compare/1949-frissell-evening-gown.jpg",
+          "alt": "Black-and-white photograph of a model in a sleeveless evening gown with a fitted bodice, belted waist, and full, floor-length skirt, standing beside the water with the Washington Monument behind her.",
+          "date": "1949",
+          "caption": "An evening gown with a fitted bodice, belted waist, and full skirt, photographed by the Tidal Basin in Washington, D.C.",
+          "credit": "Toni Frissell. Library of Congress, Toni Frissell Collection, LC-DIG-ppmsca-19689",
+          "license": { "label": "No known restrictions on publication", "url": "https://www.loc.gov/item/2009632340/" },
+          "source": "https://www.loc.gov/item/2009632340/",
+          "focus": "42% 50%"
+        },
+        {
+          "src": "https://clickamericana.com/wp-content/uploads/housewife-joy-feb-1950.jpg",
+          "alt": "Advertisement showing a smiling woman in a kitchen, wearing a dark fitted top, a checked apron, and a full, mid-calf skirt, under the headline “My kitchen is a Showplace!”",
+          "date": "c. 1950",
+          "caption": "A kitchen advertisement: a homemaker in a fitted top, apron, and full skirt.",
+          "credit": "Image via Click Americana",
+          "note": "The host site's file name dates the advertisement to February 1950. The advertiser and publication are not named there.",
+          "source": "https://clickamericana.com/topics/home-garden/how-to-be-a-perfect-fifties-housewife-in-the-kitchen",
+          "timeline": "slide-postwar-domestic-ideal",
+          "focus": "45% 50%"
+        }
       ]
     },
     {
@@ -80,6 +149,40 @@
         "slide-second-wave-feminism-gains-momentum",
         "slide-national-organization-for-women-founded",
         "slide-women-s-liberation-and-fashion"
+      ],
+      "images": [
+        {
+          "src": "images/compare/1966-carnaby-street.jpg",
+          "alt": "Color photograph of young people on a London shopping street: women in short, sleeveless shift dresses with bold horizontal stripes, and a woman in a beret and a pale pink jacket and trousers.",
+          "date": "c. 1966",
+          "caption": "“Swinging London”: young people on Carnaby Street in short, boldly striped shift dresses and a pale trouser suit.",
+          "credit": "The National Archives (UK), INF 14/147, via Wikimedia Commons",
+          "license": { "label": "No restrictions", "url": "https://commons.wikimedia.org/wiki/File:Londons_Carnaby_Street,_1966.jpg" },
+          "source": "https://commons.wikimedia.org/wiki/File:Londons_Carnaby_Street,_1966.jpg",
+          "timeline": "slide-youth-culture-and-changing-fashion",
+          "focus": "88% 50%"
+        },
+        {
+          "src": "images/compare/1966-eugene-oregon.jpg",
+          "alt": "Color snapshot of a young woman with long dark hair and bangs sitting on the hood of a small white convertible, wearing an orange ribbed short-sleeved sweater, a short tan skirt, and patterned tights.",
+          "date": "1966 or 1967",
+          "caption": "A young woman in Eugene, Oregon, in a short skirt, close-fitting ribbed sweater, and patterned tights.",
+          "credit": "John Atherton, via Flickr",
+          "license": { "label": "CC BY-SA 2.0", "url": "https://creativecommons.org/licenses/by-sa/2.0/" },
+          "source": "https://www.flickr.com/photos/gbaku/1355306765/",
+          "focus": "55% 50%"
+        },
+        {
+          "src": "https://yesterdaytoday.net/wp-content/uploads/2022/03/3-133.jpg",
+          "alt": "Black-and-white photograph of three young women, two in miniskirts and one in a short patterned dress, walking along a city sidewalk, carrying signs reading “Mini skirts forever” and “Dior unfair to mini skirts.”",
+          "date": "1966",
+          "caption": "Members of “The British Society for the Advancement of the Mini-skirt” protest outside Christian Dior's premises against below-the-knee designs.",
+          "credit": "Image via Yesterday Today",
+          "note": "The host site places this protest in London in 1966. It does not name the photographer.",
+          "source": "https://yesterdaytoday.net/2022/03/21/wonderful-vintage-photos-of-london-girls-protesting-for-mini-skirts-in-1966/",
+          "timeline": "slide-women-s-liberation-and-fashion",
+          "focus": "35% 50%"
+        }
       ]
     },
     {
@@ -103,6 +206,38 @@
       "sources": [
         "slide-pantsuits-and-workplace-fashion",
         "slide-feminist-fashion-and-changing-social-expectations"
+      ],
+      "images": [
+        {
+          "src": "images/compare/1971-vera-maxwell-pantsuit.jpg",
+          "alt": "Museum photograph of a pantsuit on a mannequin: a long blue patterned jacket with dark velvet collar and pocket trim, a dark velvet vest, and matching straight-legged trousers.",
+          "date": "1971",
+          "caption": "Woman's pantsuit by American designer Vera Maxwell: a long silk jacquard jacket, velvet vest, and matching trousers.",
+          "credit": "RISD Museum, Gift of Vera Maxwell, 80.065.12. Photo via Wikimedia Commons",
+          "license": { "label": "CC0", "url": "https://commons.wikimedia.org/wiki/File:1971_Vera_Maxwell_pantsuit,_blue_silk_jacquard_and_black_velvet_01.jpg" },
+          "source": "https://risdmuseum.org/art-design/collection/womans-pantsuit-8006512",
+          "focus": "50% 50%"
+        },
+        {
+          "src": "images/compare/1970-womens-liberation-march.jpg",
+          "alt": "Black-and-white photograph of a large women's liberation march filling a city street, with banners reading “Women demand equality” and “GWU Women's Liberation.” Marchers wear trousers, short dresses, and casual tops.",
+          "date": "August 26, 1970",
+          "caption": "A women's liberation march in Washington, D.C. Marchers wear trousers, short dresses, and casual tops.",
+          "credit": "Warren K. Leffler, U.S. News & World Report. Library of Congress, LC-DIG-ppmsca-03425",
+          "license": { "label": "No known restrictions on publication", "url": "https://www.loc.gov/item/2003673992/" },
+          "source": "https://www.loc.gov/item/2003673992/",
+          "focus": "68% 50%"
+        },
+        {
+          "src": "images/compare/1974-septa-commuters.jpg",
+          "alt": "Color photograph of commuters on a red bench at a train platform. Women wear a checked skirt, a polka-dot dress, and dresses with heels; a person standing to the right wears a belted yellow pantsuit.",
+          "date": "May 1974",
+          "caption": "Commuters wait for a morning SEPTA train in the Philadelphia area: skirts and dresses alongside slacks and a belted pantsuit.",
+          "credit": "Jim Pickerell. U.S. National Archives, NAID 556764",
+          "license": { "label": "Public domain", "url": "https://catalog.archives.gov/id/556764" },
+          "source": "https://catalog.archives.gov/id/556764",
+          "focus": "92% 50%"
+        }
       ]
     }
   ]

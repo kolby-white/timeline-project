@@ -6,6 +6,8 @@
   <title>American Women's Fashion (1938–1975)</title>
   <link rel="stylesheet" href="https://cdn.knightlab.com/libs/timeline3/latest/css/timeline.css">
   <link rel="stylesheet" href="components/era-compare.css">
+  <link rel="stylesheet" href="components/entry-readmore.css">
+  <link rel="stylesheet" href="components/exhibit-nav.css">
   <style>
     /*
       Palette: army green -> parchment white -> oxblood red -> navy blue, following the
@@ -27,9 +29,12 @@
       --nav-text-soft: #5E584F;
     }
     html, body { margin: 0; height: 100%; background: #F4EFE4; }
+    /* In-page links (e.g. "Compare the eras") scroll smoothly, unless reduced motion is requested */
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
     /* Fill the browser window (the original embed was a fixed 650px), with a floor for short windows.
-       72px is left so the top of the era comparison section below peeks into view. */
-    #timeline-embed { width: 100%; height: calc(100vh - 72px); min-height: 600px; }
+       72px is left so the top of the era comparison section below peeks into view, and the
+       exhibit bar's height (--xbar-h, components/exhibit-nav.css) is taken off the top. */
+    #timeline-embed { width: 100%; height: calc(100vh - 72px - var(--xbar-h, 44px)); min-height: 560px; }
 
     /* ---------- Media: all images in black and white ---------- */
     .tl-media img.tl-media-image,
@@ -102,6 +107,23 @@
     .tl-slide.tone-light .tl-text-content p.tl-source { border-top-color: rgba(38, 35, 31, 0.35); }
     .tl-text-content p.tl-source a { word-break: break-all; }
 
+    /* End-of-timeline note on the last entry */
+    #timeline-embed .tl-slide .tl-endnote {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+      margin: 1.25em 0 0.5em; padding: 12px 14px;
+      border: 1px solid currentColor; border-left-width: 6px;
+    }
+    #timeline-embed .tl-slide .tl-endnote p { flex: 1 1 100%; margin: 0 !important; font-size: 0.95em; line-height: 1.45; }
+    #timeline-embed .tl-slide .tl-endnote button,
+    #timeline-embed .tl-slide .tl-endnote a {
+      display: inline-flex; align-items: center; padding: 5px 12px;
+      font: inherit; font-size: 0.88em !important; font-weight: 700; letter-spacing: 0.04em;
+      border: 1px solid currentColor; border-radius: 2px; background: transparent;
+      text-decoration: none; cursor: pointer;
+    }
+    #timeline-embed .tl-slide .tl-endnote button:focus-visible,
+    #timeline-embed .tl-slide .tl-endnote a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
     /* ---------- Previous/next slide navigation ---------- */
     .tl-slidenav-previous .tl-slidenav-title, .tl-slidenav-next .tl-slidenav-title,
     .tl-slidenav-previous .tl-slidenav-description, .tl-slidenav-next .tl-slidenav-description {
@@ -149,6 +171,38 @@
     }
     .tl-menubar-button { color: var(--nav-text) !important; }
     .tl-attribution a { color: var(--nav-text-soft) !important; }
+
+    /* Slimmer navigation bar. Its height comes from the TimelineJS options in the script below
+       (about 19% of the window instead of 25%, or 40% on phones). Markers are compact,
+       text-only labels of up to two lines, so headlines stay readable at the smaller size. */
+    .tl-timemarker .tl-timemarker-media-container { display: none !important; }
+    .tl-timemarker .tl-timemarker-content-container .tl-timemarker-content { padding: 1px 6px !important; }
+    .tl-timemarker .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text {
+      margin-left: 0 !important; width: 100% !important;
+    }
+    .tl-timemarker .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline {
+      font-size: 11.5px !important; line-height: 14px !important; height: auto !important;
+      /* TimelineJS sets how many lines fit (-webkit-line-clamp) from each marker's height. */
+      display: -webkit-box !important; -webkit-box-orient: vertical !important; overflow: hidden !important;
+      white-space: normal !important; text-overflow: clip !important;   /* TimelineJS sets nowrap on short markers */
+    }
+    .tl-timemarker .tl-timemarker-content-container .tl-timemarker-content .tl-timemarker-text h2.tl-headline.tl-headline-fadeout:after {
+      display: none !important;
+    }
+    .tl-timemarker .tl-timemarker-content-container { border-radius: 2px !important; box-shadow: none !important; }
+    /* Reserve a strip above the year axis for the era names, so marker rows never cover them.
+       TimelineJS sizes the marker area from this element's height. */
+    .tl-timeaxis-background {
+      height: 59px !important;
+      background: linear-gradient(to bottom, var(--nav-bg) 0 19px, #E4DED0 19px) !important;
+    }
+    /* Smaller zoom / start / end buttons on the left edge */
+    .tl-menubar { box-shadow: none !important; }
+    .tl-menubar-button {
+      width: 26px !important; height: 26px !important; padding: 0 !important;
+      font-size: 13px !important; line-height: 26px !important;
+      background: rgba(239, 234, 223, 0.92) !important;
+    }
 
     /* Era bands: same palette as the slides, with readable text labels. TimelineJS draws them
        40px tall directly over the year axis, so their names collided with the year numbers.
@@ -217,6 +271,28 @@
       font-size: 17px !important;
       font-style: italic;
       color: #D9D2C3 !important;
+    }
+    /* Short "what's here and how to explore it" line between the question and the era photos */
+    #timeline-embed .tl-slide-titleslide .tl-text-content p.title-question { margin-bottom: 12px; }
+    #timeline-embed .tl-slide-titleslide .tl-text-content p.title-about {
+      max-width: 760px;
+      margin: 0 0 20px;
+      font-size: 15px !important;
+      line-height: 1.5;
+    }
+    /* Short windows: slightly smaller title, shorter era photos, and tighter spacing so the
+       whole title slide fits without scrolling (same layout and content). */
+    @media (max-height: 820px) {
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .title-eras img { height: 88px; }
+    }
+    @media (max-height: 800px) {
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .tl-slide-titleslide .tl-text h2.tl-headline-title {
+        font-size: 46px !important; margin-bottom: 10px !important;
+      }
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .tl-slide-titleslide .tl-text-content p.title-subtitle { margin-bottom: 10px; padding-top: 9px; }
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .tl-slide-titleslide .tl-text-content p.title-question { margin-bottom: 8px; }
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .tl-slide-titleslide .tl-text-content p.title-about { margin-bottom: 14px; }
+      #timeline-embed:not(.tl-skinny):not(.tl-layout-portrait) .title-eras img { height: 76px; }
     }
 
     .title-eras {
@@ -315,6 +391,8 @@
     #timeline-embed.tl-skinny .tl-chapter .chapter-title { font-size: 34px; }
     #timeline-embed.tl-skinny .tl-slide.tl-chapter::after { display: none; }
     #timeline-embed.tl-skinny .tl-slide.tl-chapter::before { inset: 10px; }
+    /* Keep divider text inside the frame's inner line (17px in) on narrow screens */
+    #timeline-embed.tl-skinny .tl-chapter .tl-text { padding: 0 24px !important; box-sizing: border-box; }
 
     .title-era-years { white-space: nowrap; }
     /* Years take their tile's caption color (overrides the slide-wide cream text rule). */
@@ -333,13 +411,40 @@
     #timeline-embed.tl-layout-portrait .tl-slide-titleslide .tl-text h2.tl-headline-title { font-size: 34px !important; }
     #timeline-embed.tl-skinny .tl-slide-titleslide .tl-text-content p.title-question,
     #timeline-embed.tl-layout-portrait .tl-slide-titleslide .tl-text-content p.title-question { font-size: 15px !important; }
+    #timeline-embed.tl-skinny .tl-slide-titleslide .tl-text-content p.title-about,
+    #timeline-embed.tl-layout-portrait .tl-slide-titleslide .tl-text-content p.title-about { font-size: 14px !important; margin-bottom: 14px; }
     #timeline-embed.tl-skinny .title-eras, #timeline-embed.tl-layout-portrait .title-eras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     #timeline-embed.tl-skinny .title-eras img, #timeline-embed.tl-layout-portrait .title-eras img { height: 72px; }
     #timeline-embed.tl-skinny .tl-slide-titleslide .title-nowrap { white-space: normal; }
   </style>
 </head>
 <body>
-  <div id="timeline-embed"></div>
+  <!-- Exhibit navigation (components/exhibit-nav.*): stays at the top of the window -->
+  <nav id="exhibit-bar" class="exhibit-bar" aria-label="Exhibit navigation">
+    <button type="button" class="xb-start" aria-label="Exhibit start: go back to the title slide" title="Back to the start of the exhibit">
+      <span class="xb-icon" aria-hidden="true"></span><span class="xb-text">Start</span>
+    </button>
+    <div class="xb-group">
+      <button type="button" class="xb-prev"><span class="xb-icon" aria-hidden="true"></span><span class="xb-text">Previous</span></button>
+      <span class="xb-where" aria-live="polite"></span>
+      <button type="button" class="xb-next"><span class="xb-text">Next</span><span class="xb-icon" aria-hidden="true"></span></button>
+    </div>
+    <div class="xb-track" role="group" aria-label="The four eras, 1938 to 1975"></div>
+    <a class="xb-jump xb-jump-down" href="#era-compare">Compare<span class="xb-long"> eras</span></a>
+    <button type="button" class="xb-toggle" aria-expanded="true">
+      <span class="xb-icon" aria-hidden="true"></span><span class="xb-toggle-text">Hide<span class="xb-long"> timeline</span></span>
+    </button>
+  </nav>
+
+  <div id="timeline-shell">
+    <div id="timeline-embed"></div>
+  </div>
+  <!-- Shown in place of the timeline navigation bar while it is hidden -->
+  <div id="timenav-strip" class="timenav-strip" hidden>
+    <span class="ts-label">Timeline bar hidden</span>
+    <span class="ts-now-wrap">Viewing: <span class="ts-now"></span></span>
+    <button type="button" class="ts-show">Show timeline</button>
+  </div>
 
   <!-- Era comparison: separate from the timeline (components/era-compare.*, data/era-comparison.json) -->
   <section id="era-compare" class="ec" aria-labelledby="ec-title">
@@ -359,11 +464,13 @@
         <div class="ec-pickers"></div>
         <div class="ec-actions"><button type="button" class="ec-button ec-clear" hidden>Clear selection</button></div>
         <div class="ec-results" aria-live="polite"></div>
-        <p class="ec-note">Summaries are drawn from the timeline entries listed under each era. See the timeline slides for full text and sources.</p>
+        <p class="ec-note">Summaries are drawn from the timeline entries listed under each era. See the timeline slides for full text and sources. Select any clothing example to see the whole image with its full credit.</p>
       </div>
     </div>
   </section>
   <script src="https://cdn.knightlab.com/libs/timeline3/latest/js/timeline.js"></script>
+  <script src="components/entry-readmore.js"></script>
+  <script src="components/exhibit-nav.js"></script>
   <script>
     // Relative luminance (WCAG) of a #RRGGBB color, used to pick light or dark text.
     function luminance(hex) {
@@ -387,12 +494,18 @@
       return null;
     }
 
-    fetch('data/timeline.json')
+    // Entry summaries are optional: if they fail to load, every entry shows its full text.
+    var summariesLoaded = fetch('data/entry-summaries.json')
       .then(function (r) { return r.json(); })
-      .then(function (data) {
+      .then(function (s) { return s.summaries || {}; })
+      .catch(function () { return {}; });
+
+    Promise.all([fetch('data/timeline.json').then(function (r) { return r.json(); }), summariesLoaded])
+      .then(function (loaded) {
+        var data = loaded[0], summaries = loaded[1];
         var slides = [data.title].concat(data.events);
         // Work these out before TimelineJS converts the date fields into its own objects.
-        var tones = {}, eraNames = {}, chapters = {};
+        var tones = {}, eraNames = {}, chapters = {}, navInfo = {};
         var romans = ['I', 'II', 'III', 'IV'];
         slides.forEach(function (s) {
           tones[s.unique_id] = toneOf(s);
@@ -401,6 +514,14 @@
           } else {
             eraNames[s.unique_id] = s === data.title ? null : eraOf(s, data.eras);
           }
+          // For the exhibit bar: what each slide is and which era it belongs to.
+          var kind = s === data.title ? 'title' : (s.unique_id in chapters ? 'chapter' : 'entry');
+          var era = kind === 'chapter' ? chapters[s.unique_id]
+            : kind === 'entry' ? data.eras.map(function (e) { return e.text.headline; }).indexOf(eraNames[s.unique_id]) : -1;
+          navInfo[s.unique_id] = {
+            kind: kind, era: era, headline: s.text.headline,
+            date: kind === 'entry' ? (s.display_date || s.start_date.year) : ''
+          };
         });
         var chapterIds = Object.keys(chapters);
 
@@ -421,11 +542,26 @@
           };
         });
 
-        // Same options as the original Google Sheets embed.
+        // Same options as the original Google Sheets embed, plus a slimmer navigation bar.
         var timeline = new TL.Timeline('timeline-embed', data, {
           font: 'default',
           language: 'en',
-          initial_zoom: 2
+          // On phones, start one zoom step closer: at the default zoom the narrow screen squeezes
+          // the years together and the markers need 5 rows; one step closer they need 3, as on
+          // larger screens. Visitors can still zoom in and out.
+          initial_zoom: window.innerWidth < 600 ? 3 : 2,
+          // Navigation bar height (TimelineJS defaults: 25% of the timeline, 40% on touch
+          // screens, at least 175px; 30px markers; 5px padding). 167px is the least that fits
+          // three rows of two-line labels plus the era names and year axis without overlap;
+          // touch screens get 23% so tablets have room for three-line labels.
+          timenav_height_percentage: 19,
+          timenav_mobile_height_percentage: 23,
+          timenav_height_min: 167,
+          marker_height_min: 30,
+          marker_padding: 3,
+          // Visitors who ask their system for reduced motion get slide changes without the
+          // sliding animation (TimelineJS's default is a 1-second slide).
+          duration: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1000
         });
         window.timeline = timeline;
         var root = document.getElementById('timeline-embed');
@@ -445,6 +581,20 @@
               label.className = 'tl-era-label';
               label.textContent = era;
               container.insertBefore(label, container.firstChild);
+            }
+            // Longer entries: summary first, full text behind "Read more" (source stays visible).
+            if (summaries[s.unique_id] && window.EntryReadMore) {
+              EntryReadMore.apply(el, summaries[s.unique_id]);
+            }
+            // Full headline on hover for navigation markers whose label is shortened to fit.
+            // (Screen readers already get it from TimelineJS's aria-label.)
+            var marker = document.getElementById(s.unique_id + '-marker');
+            if (marker && !marker.title && navInfo[s.unique_id]) {
+              marker.title = navInfo[s.unique_id].headline + (navInfo[s.unique_id].date ? ' (' + navInfo[s.unique_id].date + ')' : '');
+            }
+            // Last entry: say that this is the end of the timeline and offer the ways onward.
+            if (s.unique_id === lastEntryId && container && !container.querySelector('.tl-endnote')) {
+              container.appendChild(endNote());
             }
             if (s.unique_id in chapters && container && !el.classList.contains('tl-chapter')) {
               decorateChapter(el, container, chapters[s.unique_id]);
@@ -487,6 +637,24 @@
             }
           });
         }
+        function endNote() {
+          var box = document.createElement('div');
+          box.className = 'tl-endnote';
+          box.setAttribute('role', 'note');
+          var p = document.createElement('p');
+          p.textContent = 'End of the timeline, 1975. Go back to the start, revisit an era from the bar at the top, or compare the eras below.';
+          box.appendChild(p);
+          var start = document.createElement('button');
+          start.type = 'button';
+          start.textContent = 'Back to the start';
+          start.addEventListener('click', function (e) { e.stopPropagation(); timeline.goToId(data.title.unique_id); });
+          var cmp = document.createElement('a');
+          cmp.href = '#era-compare';
+          cmp.textContent = 'Compare the eras';
+          box.appendChild(start); box.appendChild(cmp);
+          return box;
+        }
+
         // Mark slides whose image is landscape (wider than 1.3:1) so CSS can give it a wider
         // column. Images load lazily, so also catch every image load on the page.
         function classifyMedia(img) {
@@ -554,7 +722,20 @@
           } catch (err) { /* keep TimelineJS's default view */ }
         }
 
+        // Exhibit order as TimelineJS shows it (title first, then events sorted by date).
+        var exhibitOrder = [];
+        var lastEntryId = null;
+        function startExhibitNav() {
+          if (exhibitOrder.length || !window.ExhibitNav || !timeline.config) return;
+          exhibitOrder = [timeline.config.title.unique_id].concat(
+            timeline.config.events.map(function (e) { return e.unique_id; }));
+          lastEntryId = exhibitOrder.filter(function (id) { return navInfo[id] && navInfo[id].kind === 'entry'; }).pop();
+          ExhibitNav.init({ timeline: timeline, order: exhibitOrder, info: navInfo });
+          decorate();
+        }
+
         timeline.on('loaded', function () {
+          startExhibitNav();
           decorate(); setCurrent(data.title.unique_id);
           setTimeout(function () { if (currentId === data.title.unique_id) frameTitleView(false); }, 50);
         });
@@ -566,6 +747,7 @@
         });
         // Fallback in case slides were built before the listeners attached.
         setTimeout(function () {
+          startExhibitNav();
           decorate();
           if (!document.body.className.match(/current-/)) setCurrent(data.title.unique_id);
           if (currentId === data.title.unique_id) frameTitleView(false);

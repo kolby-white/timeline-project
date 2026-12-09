@@ -1,0 +1,40 @@
+/*
+  "Read more" on longer timeline entries (components/entry-readmore.js).
+  Text colors come from the slide's tone rules in index.html (cream on dark slides,
+  ink on light ones), so the summary and button inherit the same contrast.
+*/
+#timeline-embed .tl-slide .tl-text-content p.tl-summary {
+  font-size: 1.12em !important;
+  line-height: 1.55;
+  margin: 0 0 0.9em;
+}
+#timeline-embed .tl-slide .tl-readmore {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 0 0 1em; padding: 6px 14px;
+  background: transparent; border: 1px solid currentColor; border-radius: 2px;
+  font: inherit; font-size: 0.9em !important; font-weight: 700; letter-spacing: 0.04em;
+  cursor: pointer;
+}
+#timeline-embed .tl-slide .tl-readmore::after {
+  content: ""; width: 7px; height: 7px; margin-left: 2px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+#timeline-embed .tl-slide .tl-readmore[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+#timeline-embed .tl-slide.tone-dark .tl-readmore:hover { background: rgba(243, 238, 226, 0.12); }
+#timeline-embed .tl-slide.tone-light .tl-readmore:hover { background: rgba(38, 35, 31, 0.08); }
+#timeline-embed .tl-slide .tl-readmore:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+#timeline-embed .tl-slide .tl-more[hidden] { display: none !important; }
+#timeline-embed .tl-slide .tl-more { padding-top: 0.2em; }
+#timeline-embed .tl-slide .tl-text-content p.tl-more-label {
+  margin: 0 0 0.6em;
+  font-size: 0.75em !important; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Quick fade for the expanded text (none if reduced motion is requested) */
+@media (prefers-reduced-motion: no-preference) {
+  #timeline-embed .tl-slide .tl-more:not([hidden]) { animation: tl-more-fade 0.18s ease-out; }
+}
+@keyframes tl-more-fade { from { opacity: 0; } to { opacity: 1; } }
