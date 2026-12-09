@@ -70,4 +70,10 @@ Listed in `SOURCES.md`: a missing source for Regulation L-85, unverified Khan Ac
 
 ## Full conversation transcripts
 
-The complete conversation transcripts for both sessions are saved locally by the AI Use Log plugin (Claude Code). They aren't uploaded here because the generated file is larger than GitHub allows and also contains conversations unrelated to this project. They are available on request.
+**[Download the full AI use log (AI-Use-Log-timeline-project.html)](https://github.com/kolby-white/timeline-project/releases/download/ai-use-log/AI-Use-Log-timeline-project.html)**
+
+This is the complete record of both sessions, saved by the AI Use Log plugin for Claude Code. It includes every prompt, every AI reply, and every command and file change, plus the helper agents the AI used to read web pages. Download it and open it in any web browser.
+
+- **This project only:** it contains just the two sessions above. Conversations about other projects were left out.
+- **Personal details removed:** email addresses, an IP address, and a second GitHub account name were replaced with `[email removed]`, `[IP removed]`, and `[other GitHub account]`. Nothing else was changed.
+- **Why it's a download:** the file is about 100 MB, too large to store in the repository itself, so it's attached to the [`ai-use-log` release](https://github.com/kolby-white/timeline-project/releases/tag/ai-use-log) instead.
